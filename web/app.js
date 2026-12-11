@@ -47,7 +47,7 @@
   function staffSVG(ex) {
     const bottom=ex.clef==='treble'?'E4':'G2', step=noteIndex(ex.answer)-noteIndex(bottom), y=87-step*6.5;
     const lines=[35,48,61,74,87].map(n=>`<line x1="50" y1="${n}" x2="350" y2="${n}" stroke="#9b9f94" stroke-width="1"/>`).join('');
-    const ledger=[]; for(let yy=y;yy<35;yy+=13) ledger.push(`<line x1="188" y1="${yy}" x2="212" y2="${yy}" stroke="#858a80"/>`); for(let yy=y;yy>87;yy-=13) ledger.push(`<line x1="188" y1="${yy}" x2="212" y2="${yy}" stroke="#858a80"/>`);
+    const ledger=[]; for(let yy=22;yy>=y;yy-=13) ledger.push(`<line x1="188" y1="${yy}" x2="212" y2="${yy}" stroke="#858a80"/>`); for(let yy=100;yy<=y;yy+=13) ledger.push(`<line x1="188" y1="${yy}" x2="212" y2="${yy}" stroke="#858a80"/>`);
     return `<svg class="staff-svg" viewBox="0 0 400 130" role="img" aria-label="${ex.clef} clef staff with one note">${lines}${ledger.join('')}<text x="65" y="${ex.clef==='treble'?82:80}" font-family="serif" font-size="54" fill="#56745a">${ex.clef==='treble'?'𝄞':'𝄢'}</text><ellipse cx="200" cy="${y}" rx="9" ry="6.5" transform="rotate(-20 200 ${y})" fill="#34463a"/><line x1="208" y1="${y}" x2="208" y2="${y-37}" stroke="#34463a" stroke-width="1.5"/></svg>`;
   }
   function nextExercise() {
@@ -125,12 +125,32 @@
     } finally {$('#process-button').disabled=!state.selectedProcess;}
   });
   function setStatus(text,kind){const el=$('#process-status');el.textContent=text;el.className=`process-status ${kind||''}`;}
+  const installButton=$('#install-button'),installMessage=$('#install-message');
+  let installPrompt=null;
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(isIOS&&!isInstalled()){installButton.hidden=false;installButton.textContent='Add to Home Screen';}
+  window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(!isInstalled()){installButton.hidden=false;installButton.textContent='Install app';}});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;installMessage.textContent='Sonora is installed on this device.';installMessage.hidden=false;});
+  installButton.addEventListener('click',async()=>{
+    if(isIOS&&!installPrompt){installMessage.textContent='On iPhone or iPad, tap Share in Safari, then choose “Add to Home Screen”.';installMessage.hidden=false;return;}
+    if(!installPrompt){installMessage.textContent='Use your browser menu and choose “Install app” or “Add to Home screen”.';installMessage.hidden=false;return;}
+    const prompt=installPrompt;installPrompt=null;await prompt.prompt();
+    const result=await prompt.userChoice;
+    installMessage.textContent=result.outcome==='accepted'?'Sonora is being installed.':'Install was cancelled; you can try again from this button.';
+    installMessage.hidden=false;
+  });
   $('#offline-button').addEventListener('click',async()=>{
     const msg=$('#settings-message');if(!('serviceWorker'in navigator)){msg.textContent='This browser does not support service workers; offline caching is unavailable here.';return;}
-    if(!['https:','http:'].includes(location.protocol)){msg.textContent='Offline caching needs a secure site (HTTPS) or localhost.';return;}
-    try{const regs=await navigator.serviceWorker.getRegistrations();msg.textContent=regs.length?'Offline app shell is registered for this browser.':'Offline app shell registration may be unavailable in this embedded preview.';}catch(_){msg.textContent='Service workers are blocked in this preview. The app remains usable online.';}
+    if(!window.isSecureContext){msg.textContent='Offline caching needs HTTPS or localhost.';return;}
+    try{
+      const regs=await navigator.serviceWorker.getRegistrations(),scope=new URL('./',location.href).href;
+      const reg=regs.find(item=>item.scope===scope),cacheNames=await caches.keys(),shellName=cacheNames.find(name=>name==='sonora-shell-v2');
+      const cache=shellName?await caches.open(shellName):null,entries=cache?await cache.keys():[];
+      msg.textContent=reg?.active&&entries.length>=8?`Offline app shell is ready (${entries.length} files cached).`:'Service worker is not active or the complete app shell is not cached yet. Reload while online and check again.';
+    }catch(_){msg.textContent='Service worker or cache access is blocked in this browser; offline status could not be verified.';}
   });
-  if('serviceWorker'in navigator && ['https:','http:'].includes(location.protocol)) {
+  if('serviceWorker'in navigator && window.isSecureContext) {
     window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   }
   nextExercise();
