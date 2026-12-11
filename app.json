@@ -7,9 +7,11 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
+      "bundleIdentifier": "com.kastineaugak.musicsteps",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.kastineaugak.musicsteps",
       "adaptiveIcon": {
         "backgroundColor": "#F8F4EC"
       },
