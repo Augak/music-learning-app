@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "Music Steps",
+    "slug": "music-steps",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#F8F4EC"
+      },
+      "edgeToEdgeEnabled": true
+    }
+  }
+}
