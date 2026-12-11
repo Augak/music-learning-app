@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Sonora — music practice",
-  "short_name": "Sonora",
+  "name": "muzi — music practice",
+  "short_name": "muzi",
   "description": "A calm, private space to practise music reading and keep your scores together.",
   "start_url": "./index.html",
   "scope": "./",

@@ -131,13 +131,13 @@
   const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   if(isIOS&&!isInstalled()){installButton.hidden=false;installButton.textContent='Add to Home Screen';}
   window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(!isInstalled()){installButton.hidden=false;installButton.textContent='Install app';}});
-  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;installMessage.textContent='Sonora is installed on this device.';installMessage.hidden=false;});
+  window.addEventListener('appinstalled',()=>{installPrompt=null;installButton.hidden=true;installMessage.textContent='muzi is installed on this device.';installMessage.hidden=false;});
   installButton.addEventListener('click',async()=>{
     if(isIOS&&!installPrompt){installMessage.textContent='On iPhone or iPad, tap Share in Safari, then choose “Add to Home Screen”.';installMessage.hidden=false;return;}
     if(!installPrompt){installMessage.textContent='Use your browser menu and choose “Install app” or “Add to Home screen”.';installMessage.hidden=false;return;}
     const prompt=installPrompt;installPrompt=null;await prompt.prompt();
     const result=await prompt.userChoice;
-    installMessage.textContent=result.outcome==='accepted'?'Sonora is being installed.':'Install was cancelled; you can try again from this button.';
+    installMessage.textContent=result.outcome==='accepted'?'muzi is being installed.':'Install was cancelled; you can try again from this button.';
     installMessage.hidden=false;
   });
   $('#offline-button').addEventListener('click',async()=>{
@@ -145,7 +145,7 @@
     if(!window.isSecureContext){msg.textContent='Offline caching needs HTTPS or localhost.';return;}
     try{
       const regs=await navigator.serviceWorker.getRegistrations(),scope=new URL('./',location.href).href;
-      const reg=regs.find(item=>item.scope===scope),cacheNames=await caches.keys(),shellName=cacheNames.find(name=>name==='sonora-shell-v2');
+      const reg=regs.find(item=>item.scope===scope),cacheNames=await caches.keys(),shellName=cacheNames.find(name=>name==='sonora-shell-v3');
       const cache=shellName?await caches.open(shellName):null,entries=cache?await cache.keys():[];
       msg.textContent=reg?.active&&entries.length>=8?`Offline app shell is ready (${entries.length} files cached).`:'Service worker is not active or the complete app shell is not cached yet. Reload while online and check again.';
     }catch(_){msg.textContent='Service worker or cache access is blocked in this browser; offline status could not be verified.';}
