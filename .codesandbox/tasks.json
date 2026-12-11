@@ -1,0 +1,16 @@
+{
+  "$schema": "https://codesandbox.io/schemas/tasks.json",
+  "setupTasks": [
+    "npm install"
+  ],
+  "tasks": {
+    "web-pwa": {
+      "name": "Music Steps PWA",
+      "command": "npm start",
+      "preview": {
+        "port": 3000
+      },
+      "runAtStart": true
+    }
+  }
+}
