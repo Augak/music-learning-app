@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="web/icons/icon.svg" width="52" alt="muzi music-note app icon">
+
 # ♪ muzi
 ### Music Steps · small, focused practice for music reading
 
@@ -8,6 +10,18 @@ A beginner-friendly Expo / React Native app for building a steadier reading habi
 **Practice notes** · **Keep your own music nearby** · **Choose when to process a file**
 
 </div>
+
+<div align="center">
+<img src="docs/brand/muzi-banner.svg" alt="Soft green music staff banner in the muzi app palette" width="100%">
+</div>
+
+---
+
+## Web preview
+
+![muzi home screen in the hosted web preview](docs/screenshots/muzi-web-preview.png)
+
+*Genuine browser capture of the hosted web preview. This is not a native-app or physical-device screenshot, and does not establish native feature behavior.*
 
 ---
 
@@ -21,7 +35,7 @@ A beginner-friendly Expo / React Native app for building a steadier reading habi
 | 📱 **App foundation** | Expo SDK 58, React Native 0.88 and TypeScript; portrait layout, with Android and iOS app configuration. |
 
 > [!NOTE]
-> This README describes the code and configuration in this repository. A package being installed is not proof that every native capability is complete or device-tested. No screenshot is included because this repository does not currently provide a verified product screenshot.
+> This README describes the code and configuration in this repository. A package being installed is not proof that every native capability is complete or device-tested. The browser screenshot below is from the hosted web preview; it is not native-app or physical-device evidence.
 
 ## Contents
 

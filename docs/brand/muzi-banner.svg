@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">muzi music-reading banner</title>
+  <desc id="desc">Soft green practice card with a music staff and a few notes, matching the muzi app palette.</desc>
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E8EEE6"/>
+      <stop offset="1" stop-color="#F3F5F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="280" rx="28" fill="url(#paper)"/>
+  <circle cx="930" cy="138" r="112" fill="#F7F8F4" opacity=".82"/>
+  <g fill="none" stroke="#9DA79E" stroke-width="2" stroke-linecap="round" opacity=".9">
+    <path d="M790 94h300M790 116h300M790 138h300M790 160h300M790 182h300"/>
+  </g>
+  <g fill="#245A43" stroke="#143A28" stroke-width="1">
+    <ellipse cx="864" cy="158" rx="10" ry="7" transform="rotate(-18 864 158)"/>
+    <ellipse cx="925" cy="136" rx="10" ry="7" transform="rotate(-18 925 136)"/>
+    <ellipse cx="988" cy="114" rx="10" ry="7" transform="rotate(-18 988 114)"/>
+  </g>
+  <g fill="none" stroke="#57765D" stroke-width="5" stroke-linecap="round">
+    <path d="M854 156v-61M915 134v-61M978 112V51"/>
+  </g>
+  <path d="M103 190c82-71 164-71 246 0s164 71 246 0" fill="none" stroke="#D8E3D5" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="103" cy="190" r="13" fill="#3E5D47"/>
+  <circle cx="595" cy="190" r="13" fill="#3E5D47"/>
+</svg>
