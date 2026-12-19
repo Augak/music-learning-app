@@ -80,3 +80,32 @@ test('unsupported exercise type and clef fail clearly', () => {
   assert.throws(() => createExercise('melody'), /Unsupported exercise type/);
   assert.throws(() => getStaffStep('E4', 'alto'), /Unsupported clef/);
 });
+
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { normalizeServiceUrl } = require('../src/service-url.cjs');
+
+test('normalizes a configured HTTPS service base URL', () => {
+  assert.equal(normalizeServiceUrl(' https://music.example/api/ '), 'https://music.example/api');
+});
+
+test('allows localhost HTTP for local development', () => {
+  assert.equal(normalizeServiceUrl('http://127.0.0.1:8000/'), 'http://127.0.0.1:8000');
+});
+
+test('an empty value clears the configured service URL', () => {
+  assert.equal(normalizeServiceUrl('  '), '');
+});
+
+test('rejects malformed URLs and unsupported protocols', () => {
+  assert.throws(() => normalizeServiceUrl('not a url'), /valid full service URL/);
+  assert.throws(() => normalizeServiceUrl('ftp://music.example'), /http:\/\/ or https:\/\//);
+});
+
+test('rejects embedded credentials and URL parameters', () => {
+  assert.throws(() => normalizeServiceUrl('https://user:secret@music.example'), /usernames and passwords/);
+  assert.throws(() => normalizeServiceUrl('https://music.example?token=secret'), /query string or fragment/);
+  assert.throws(() => normalizeServiceUrl('https://music.example/#private'), /query string or fragment/);
+});
