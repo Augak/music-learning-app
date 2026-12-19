@@ -6,6 +6,7 @@ import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createExercise, getStaffStep } from './src/music';
+import { normalizeServiceUrl } from './src/service-url.cjs';
 import type { Clef, Exercise, ExerciseType } from './src/music';
 import { styles } from './src/styles';
 
@@ -95,8 +96,9 @@ export default function App() {
     catch { setNotice('Could not open or share this file. It may have expired from temporary storage.'); }
   };
   const saveApiUrl = async () => {
-    const clean = apiDraft.trim().replace(/\/+$/, '');
-    if (clean && !/^https?:\/\//i.test(clean)) { setNotice('Enter a full URL starting with https:// (or http:// for a local test server).'); return; }
+    let clean: string;
+    try { clean = normalizeServiceUrl(apiDraft); }
+    catch (error) { setNotice(error instanceof Error ? error.message : 'Enter a valid service URL.'); return; }
     try { await AsyncStorage.setItem(STORAGE_API, clean); setApiUrl(clean); setApiDraft(clean); setNotice(clean ? 'Service URL saved on this device.' : 'Service URL cleared.'); } catch { setNotice('Could not save the service URL.'); }
   };
   const processItem = async (item: LibraryItem) => {
